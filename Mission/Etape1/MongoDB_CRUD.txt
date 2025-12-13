@@ -16,16 +16,16 @@ db.medical_records
 --------------------------------------------------
 
 récupérer la dernière donnée : 
-db.records.findOne({ _id: 55500 })
+db.records.findOne({ _id: 55502 })
 
 -----------------------------------------------------
 
 Insérer une nouvelle donnée : 
 db.records.insertOne({
-  _id: 55501,
+  _id: 5550,
   patient: {
     first_name: "John",
-    last_name: "Doe",
+    lactame: "Doe",
     age: 45,
     gender: "Male",
     blood_type: "A+"
@@ -57,12 +57,9 @@ db.records.insertOne({
 ----------------------------------------------------------------
 
 Modifier une donnée : 
-db.records.updateOne(
-  { _id: 55501 },
-  { $set: { "patient.age": 31 } }
-)
+db.records.updateOne({ _id: 55502 }, { $set: { "patient.age": 55 } })
 
 -----------------------------------------------------------------
 
 Supprimer une donnée : 
-db.records.deleteOne({ _id: 55501 })
+db.records.deleteOne({ _id: 55502 })

@@ -1,0 +1,397 @@
+[
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "uuid",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "uuid",
+        "description": "uuid",
+        "detail": "uuid",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "insert_many",
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "isExtraImport": true,
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "create_record",
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "isExtraImport": true,
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "read_record",
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "isExtraImport": true,
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "update_record",
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "isExtraImport": true,
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "delete_record",
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "isExtraImport": true,
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "MongoClient",
+        "importPath": "pymongo",
+        "description": "pymongo",
+        "isExtraImport": true,
+        "detail": "pymongo",
+        "documentation": {}
+    },
+    {
+        "label": "MongoClient",
+        "importPath": "pymongo",
+        "description": "pymongo",
+        "isExtraImport": true,
+        "detail": "pymongo",
+        "documentation": {}
+    },
+    {
+        "label": "pytest",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pytest",
+        "description": "pytest",
+        "detail": "pytest",
+        "documentation": {}
+    },
+    {
+        "label": "script_crud",
+        "importPath": "scripts",
+        "description": "scripts",
+        "isExtraImport": true,
+        "detail": "scripts",
+        "documentation": {}
+    },
+    {
+        "label": "clean_name",
+        "kind": 2,
+        "importPath": "scripts.import_csv",
+        "description": "scripts.import_csv",
+        "peekOfCode": "def clean_name(name):\n    \"\"\"\n    Supprime les préfixes (Dr., Mr., Ms., etc.) et trim\n    \"\"\"\n    if pd.isna(name):\n        return name\n    name_clean = name.strip()\n    name_lower = name_clean.lower()\n    for p in prefixes:\n        if name_lower.startswith(p):",
+        "detail": "scripts.import_csv",
+        "documentation": {}
+    },
+    {
+        "label": "delete_duplicates",
+        "kind": 2,
+        "importPath": "scripts.import_csv",
+        "description": "scripts.import_csv",
+        "peekOfCode": "def delete_duplicates(df):\n    before = len(df)\n    df = df.drop_duplicates(\n        subset=['Name', 'Date of Admission', 'Doctor'],\n        keep='first'\n    )\n    after = len(df)\n    print(f\"🧹 Doublons supprimés : {before - after}\")\n    return df\n# =========================",
+        "detail": "scripts.import_csv",
+        "documentation": {}
+    },
+    {
+        "label": "check_types",
+        "kind": 2,
+        "importPath": "scripts.import_csv",
+        "description": "scripts.import_csv",
+        "peekOfCode": "def check_types(df):\n    # Âge\n    if 'Age' in df.columns:\n        df['Age'] = pd.to_numeric(df['Age'], errors='coerce').astype('Int64')\n    # Numéro de chambre\n    if 'Room Number' in df.columns:\n        df['Room Number'] = pd.to_numeric(df['Room Number'], errors='coerce').astype('Int64')\n    # Montant facturation\n    if 'Billing Amount' in df.columns:\n        df['Billing Amount'] = pd.to_numeric(df['Billing Amount'], errors='coerce')",
+        "detail": "scripts.import_csv",
+        "documentation": {}
+    },
+    {
+        "label": "import_csv_to_mongo",
+        "kind": 2,
+        "importPath": "scripts.import_csv",
+        "description": "scripts.import_csv",
+        "peekOfCode": "def import_csv_to_mongo(csv_path=CSV_PATH):\n    # 1️⃣ Lecture CSV\n    df = pd.read_csv(csv_path)\n    print(f\"CSV chargé : {df.shape}\")\n    # 2️⃣ Typage et doublons\n    df = check_types(df)\n    df = delete_duplicates(df)\n    # 3️⃣ Nettoyage des noms\n    df['Name'] = df['Name'].apply(clean_name)\n    df[['first_name', 'last_name']] = df['Name'].str.split(' ', n=1, expand=True)",
+        "detail": "scripts.import_csv",
+        "documentation": {}
+    },
+    {
+        "label": "CSV_PATH",
+        "kind": 5,
+        "importPath": "scripts.import_csv",
+        "description": "scripts.import_csv",
+        "peekOfCode": "CSV_PATH = os.getenv(\n    \"CSV_PATH\",\n    r\"E:\\formation\\Data_Engineer_Bac_5\\Projet_5\\ressources\\healthcare_dataset.csv\\healthcare_dataset.csv\"\n)\n# =========================\n# Préfixes pour nettoyage des noms\n# =========================\nprefixes = ['dr.', 'mr.', 'mrs.', 'ms.']\ndef clean_name(name):\n    \"\"\"",
+        "detail": "scripts.import_csv",
+        "documentation": {}
+    },
+    {
+        "label": "prefixes",
+        "kind": 5,
+        "importPath": "scripts.import_csv",
+        "description": "scripts.import_csv",
+        "peekOfCode": "prefixes = ['dr.', 'mr.', 'mrs.', 'ms.']\ndef clean_name(name):\n    \"\"\"\n    Supprime les préfixes (Dr., Mr., Ms., etc.) et trim\n    \"\"\"\n    if pd.isna(name):\n        return name\n    name_clean = name.strip()\n    name_lower = name_clean.lower()\n    for p in prefixes:",
+        "detail": "scripts.import_csv",
+        "documentation": {}
+    },
+    {
+        "label": "insert_many",
+        "kind": 2,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "def insert_many(records):\n    \"\"\"Insère plusieurs documents dans MongoDB\"\"\"\n    if not records:\n        return \"Aucun enregistrement à insérer\"\n    collection.insert_many(records)\n    return f\"{len(records)} enregistrements insérés\"\ndef create_record(record):\n    collection.insert_one(record)\n    return \"Record créé\"\ndef read_record(record_id):",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "create_record",
+        "kind": 2,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "def create_record(record):\n    collection.insert_one(record)\n    return \"Record créé\"\ndef read_record(record_id):\n    return collection.find_one({\"_id\": record_id})\ndef update_record(record_id, update_dict):\n    result = collection.update_one(\n        {\"_id\": record_id},\n        {\"$set\": update_dict}\n    )",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "read_record",
+        "kind": 2,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "def read_record(record_id):\n    return collection.find_one({\"_id\": record_id})\ndef update_record(record_id, update_dict):\n    result = collection.update_one(\n        {\"_id\": record_id},\n        {\"$set\": update_dict}\n    )\n    return \"Modifié\" if result.modified_count > 0 else \"Rien à modifier\"\ndef delete_record(record_id):\n    result = collection.delete_one({\"_id\": record_id})",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "update_record",
+        "kind": 2,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "def update_record(record_id, update_dict):\n    result = collection.update_one(\n        {\"_id\": record_id},\n        {\"$set\": update_dict}\n    )\n    return \"Modifié\" if result.modified_count > 0 else \"Rien à modifier\"\ndef delete_record(record_id):\n    result = collection.delete_one({\"_id\": record_id})\n    return \"Supprimé\" if result.deleted_count > 0 else \"Non trouvé\"\n# =========================",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "delete_record",
+        "kind": 2,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "def delete_record(record_id):\n    result = collection.delete_one({\"_id\": record_id})\n    return \"Supprimé\" if result.deleted_count > 0 else \"Non trouvé\"\n# =========================\n# Utilitaire pour les tests\n# =========================\ndef set_collection_for_tests(test_collection):\n    \"\"\"\n    Permet d'injecter une collection MongoDB différente (tests pytest)\n    \"\"\"",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "set_collection_for_tests",
+        "kind": 2,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "def set_collection_for_tests(test_collection):\n    \"\"\"\n    Permet d'injecter une collection MongoDB différente (tests pytest)\n    \"\"\"\n    global collection\n    collection = test_collection",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "MONGO_HOST",
+        "kind": 5,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "MONGO_HOST = os.getenv(\"MONGO_HOST\", \"localhost\")\nMONGO_PORT = int(os.getenv(\"MONGO_PORT\", 27017))\nMONGO_DB = os.getenv(\"MONGO_DB\", \"medical_db\")\nMONGO_COLLECTION = os.getenv(\"MONGO_COLLECTION\", \"medical_records\")\nMONGO_USER = os.getenv(\"MONGO_ADMIN_USER\", \"admin\")\nMONGO_PASSWORD = os.getenv(\"MONGO_ADMIN_PASSWORD\", \"admin_pwd\")\n# =========================\n# Connexion MongoDB (AVEC AUTH)\n# =========================\nclient = MongoClient(",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "MONGO_PORT",
+        "kind": 5,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "MONGO_PORT = int(os.getenv(\"MONGO_PORT\", 27017))\nMONGO_DB = os.getenv(\"MONGO_DB\", \"medical_db\")\nMONGO_COLLECTION = os.getenv(\"MONGO_COLLECTION\", \"medical_records\")\nMONGO_USER = os.getenv(\"MONGO_ADMIN_USER\", \"admin\")\nMONGO_PASSWORD = os.getenv(\"MONGO_ADMIN_PASSWORD\", \"admin_pwd\")\n# =========================\n# Connexion MongoDB (AVEC AUTH)\n# =========================\nclient = MongoClient(\n    f\"mongodb://{MONGO_USER}:{MONGO_PASSWORD}\"",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "MONGO_DB",
+        "kind": 5,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "MONGO_DB = os.getenv(\"MONGO_DB\", \"medical_db\")\nMONGO_COLLECTION = os.getenv(\"MONGO_COLLECTION\", \"medical_records\")\nMONGO_USER = os.getenv(\"MONGO_ADMIN_USER\", \"admin\")\nMONGO_PASSWORD = os.getenv(\"MONGO_ADMIN_PASSWORD\", \"admin_pwd\")\n# =========================\n# Connexion MongoDB (AVEC AUTH)\n# =========================\nclient = MongoClient(\n    f\"mongodb://{MONGO_USER}:{MONGO_PASSWORD}\"\n    f\"@{MONGO_HOST}:{MONGO_PORT}/{MONGO_DB}\"",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "MONGO_COLLECTION",
+        "kind": 5,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "MONGO_COLLECTION = os.getenv(\"MONGO_COLLECTION\", \"medical_records\")\nMONGO_USER = os.getenv(\"MONGO_ADMIN_USER\", \"admin\")\nMONGO_PASSWORD = os.getenv(\"MONGO_ADMIN_PASSWORD\", \"admin_pwd\")\n# =========================\n# Connexion MongoDB (AVEC AUTH)\n# =========================\nclient = MongoClient(\n    f\"mongodb://{MONGO_USER}:{MONGO_PASSWORD}\"\n    f\"@{MONGO_HOST}:{MONGO_PORT}/{MONGO_DB}\"\n    f\"?authSource=admin\"",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "MONGO_USER",
+        "kind": 5,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "MONGO_USER = os.getenv(\"MONGO_ADMIN_USER\", \"admin\")\nMONGO_PASSWORD = os.getenv(\"MONGO_ADMIN_PASSWORD\", \"admin_pwd\")\n# =========================\n# Connexion MongoDB (AVEC AUTH)\n# =========================\nclient = MongoClient(\n    f\"mongodb://{MONGO_USER}:{MONGO_PASSWORD}\"\n    f\"@{MONGO_HOST}:{MONGO_PORT}/{MONGO_DB}\"\n    f\"?authSource=admin\"\n)",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "MONGO_PASSWORD",
+        "kind": 5,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "MONGO_PASSWORD = os.getenv(\"MONGO_ADMIN_PASSWORD\", \"admin_pwd\")\n# =========================\n# Connexion MongoDB (AVEC AUTH)\n# =========================\nclient = MongoClient(\n    f\"mongodb://{MONGO_USER}:{MONGO_PASSWORD}\"\n    f\"@{MONGO_HOST}:{MONGO_PORT}/{MONGO_DB}\"\n    f\"?authSource=admin\"\n)\ndb = client[MONGO_DB]",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "client",
+        "kind": 5,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "client = MongoClient(\n    f\"mongodb://{MONGO_USER}:{MONGO_PASSWORD}\"\n    f\"@{MONGO_HOST}:{MONGO_PORT}/{MONGO_DB}\"\n    f\"?authSource=admin\"\n)\ndb = client[MONGO_DB]\ncollection = db[MONGO_COLLECTION]\n# =========================\n# Fonctions CRUD\n# =========================",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "db",
+        "kind": 5,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "db = client[MONGO_DB]\ncollection = db[MONGO_COLLECTION]\n# =========================\n# Fonctions CRUD\n# =========================\ndef insert_many(records):\n    \"\"\"Insère plusieurs documents dans MongoDB\"\"\"\n    if not records:\n        return \"Aucun enregistrement à insérer\"\n    collection.insert_many(records)",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "collection",
+        "kind": 5,
+        "importPath": "scripts.script_crud",
+        "description": "scripts.script_crud",
+        "peekOfCode": "collection = db[MONGO_COLLECTION]\n# =========================\n# Fonctions CRUD\n# =========================\ndef insert_many(records):\n    \"\"\"Insère plusieurs documents dans MongoDB\"\"\"\n    if not records:\n        return \"Aucun enregistrement à insérer\"\n    collection.insert_many(records)\n    return f\"{len(records)} enregistrements insérés\"",
+        "detail": "scripts.script_crud",
+        "documentation": {}
+    },
+    {
+        "label": "mongo_collection",
+        "kind": 2,
+        "importPath": "tests.test_crud",
+        "description": "tests.test_crud",
+        "peekOfCode": "def mongo_collection():\n    client = MongoClient(MONGO_HOST, MONGO_PORT)\n    db = client[MONGO_DB]\n    coll = db.medical_records\n    coll.delete_many({})\n    # 🔥 injection dans le module CRUD\n    script_crud.set_collection_for_tests(coll)\n    yield coll\n    coll.drop()\n    client.close()",
+        "detail": "tests.test_crud",
+        "documentation": {}
+    },
+    {
+        "label": "sample_record",
+        "kind": 2,
+        "importPath": "tests.test_crud",
+        "description": "tests.test_crud",
+        "peekOfCode": "def sample_record():\n    return {\n        \"_id\": 1,\n        \"patient\": {\n            \"first_name\": \"John\",\n            \"last_name\": \"Doe\",\n            \"age\": 45,\n            \"gender\": \"Male\",\n            \"blood_type\": \"A+\"\n        },",
+        "detail": "tests.test_crud",
+        "documentation": {}
+    },
+    {
+        "label": "test_create_record",
+        "kind": 2,
+        "importPath": "tests.test_crud",
+        "description": "tests.test_crud",
+        "peekOfCode": "def test_create_record(mongo_collection, sample_record):\n    result = create_record(sample_record)\n    assert \"Record créé\" in result\ndef test_read_record(mongo_collection):\n    record = read_record(1)\n    assert record is not None\n    assert record[\"patient\"][\"first_name\"] == \"John\"\ndef test_update_record(mongo_collection):\n    result = update_record(1, {\"billing\": {\"amount\": 300.0}})\n    assert \"Modifié\" in result",
+        "detail": "tests.test_crud",
+        "documentation": {}
+    },
+    {
+        "label": "test_read_record",
+        "kind": 2,
+        "importPath": "tests.test_crud",
+        "description": "tests.test_crud",
+        "peekOfCode": "def test_read_record(mongo_collection):\n    record = read_record(1)\n    assert record is not None\n    assert record[\"patient\"][\"first_name\"] == \"John\"\ndef test_update_record(mongo_collection):\n    result = update_record(1, {\"billing\": {\"amount\": 300.0}})\n    assert \"Modifié\" in result\ndef test_delete_record(mongo_collection):\n    result = delete_record(1)\n    assert \"Supprimé\" in result",
+        "detail": "tests.test_crud",
+        "documentation": {}
+    },
+    {
+        "label": "test_update_record",
+        "kind": 2,
+        "importPath": "tests.test_crud",
+        "description": "tests.test_crud",
+        "peekOfCode": "def test_update_record(mongo_collection):\n    result = update_record(1, {\"billing\": {\"amount\": 300.0}})\n    assert \"Modifié\" in result\ndef test_delete_record(mongo_collection):\n    result = delete_record(1)\n    assert \"Supprimé\" in result",
+        "detail": "tests.test_crud",
+        "documentation": {}
+    },
+    {
+        "label": "test_delete_record",
+        "kind": 2,
+        "importPath": "tests.test_crud",
+        "description": "tests.test_crud",
+        "peekOfCode": "def test_delete_record(mongo_collection):\n    result = delete_record(1)\n    assert \"Supprimé\" in result",
+        "detail": "tests.test_crud",
+        "documentation": {}
+    },
+    {
+        "label": "MONGO_HOST",
+        "kind": 5,
+        "importPath": "tests.test_crud",
+        "description": "tests.test_crud",
+        "peekOfCode": "MONGO_HOST = os.getenv(\"MONGO_HOST\", \"localhost\")\nMONGO_PORT = int(os.getenv(\"MONGO_PORT\", 27017))\nMONGO_DB = \"medical_records_test\"\n@pytest.fixture(scope=\"module\")\ndef mongo_collection():\n    client = MongoClient(MONGO_HOST, MONGO_PORT)\n    db = client[MONGO_DB]\n    coll = db.medical_records\n    coll.delete_many({})\n    # 🔥 injection dans le module CRUD",
+        "detail": "tests.test_crud",
+        "documentation": {}
+    },
+    {
+        "label": "MONGO_PORT",
+        "kind": 5,
+        "importPath": "tests.test_crud",
+        "description": "tests.test_crud",
+        "peekOfCode": "MONGO_PORT = int(os.getenv(\"MONGO_PORT\", 27017))\nMONGO_DB = \"medical_records_test\"\n@pytest.fixture(scope=\"module\")\ndef mongo_collection():\n    client = MongoClient(MONGO_HOST, MONGO_PORT)\n    db = client[MONGO_DB]\n    coll = db.medical_records\n    coll.delete_many({})\n    # 🔥 injection dans le module CRUD\n    script_crud.set_collection_for_tests(coll)",
+        "detail": "tests.test_crud",
+        "documentation": {}
+    },
+    {
+        "label": "MONGO_DB",
+        "kind": 5,
+        "importPath": "tests.test_crud",
+        "description": "tests.test_crud",
+        "peekOfCode": "MONGO_DB = \"medical_records_test\"\n@pytest.fixture(scope=\"module\")\ndef mongo_collection():\n    client = MongoClient(MONGO_HOST, MONGO_PORT)\n    db = client[MONGO_DB]\n    coll = db.medical_records\n    coll.delete_many({})\n    # 🔥 injection dans le module CRUD\n    script_crud.set_collection_for_tests(coll)\n    yield coll",
+        "detail": "tests.test_crud",
+        "documentation": {}
+    }
+]

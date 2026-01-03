@@ -7,13 +7,16 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+
 # Copier le script Python et le CSV
-COPY project5_mission1_step2_v2.py .
-COPY import_csv.py .
+COPY scripts ./scripts
 COPY healthcare_dataset.csv /data/healthcare_dataset.csv
+
+
 
 # Créer dossier export
 RUN mkdir -p /app/data/donnees_exportees
 
 # CMD par défaut : lancement du script import CSV
-CMD ["python", "import_csv.py"]
+CMD ["python", "scripts/import_csv.py"]
+
